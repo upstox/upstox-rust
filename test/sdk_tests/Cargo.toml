@@ -1,0 +1,19 @@
+[package]
+name = "upstox-sdk-tests"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+upstox-client = { path = "../.." }
+serde = "1"
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+
+[[bin]]
+name = "sanity"
+path = "sanity.rs"
+
+[[bin]]
+name = "sandbox_sanity"
+path = "sandbox_sanity.rs"
