@@ -1,0 +1,15 @@
+# NewsItemData
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**heading** | Option<**String**> |  | [optional]
+**summary** | Option<**String**> |  | [optional]
+**thumbnail** | Option<**String**> |  | [optional]
+**article_link** | Option<**String**> |  | [optional]
+**published_time** | Option<**i64**> |  | [optional]
+
+[Back to Model list] [Back to API list] [Back to README]
+
+
