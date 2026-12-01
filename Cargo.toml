@@ -1,0 +1,32 @@
+[package]
+name = "upstox-client"
+version = "1.0.0"
+authors = ["Upstox"]
+description = "Official Rust client for the Upstox API"
+repository = "https://github.com/upstox/upstox-rust"
+readme = "README.md"
+license = "MIT"
+edition = "2021"
+autoexamples = false
+
+[dependencies]
+serde = { version = "^1.0", features = ["derive"] }
+serde_with = { version = "^3.8", default-features = false, features = ["base64", "std", "macros"] }
+serde_json = "^1.0"
+serde_repr = "^0.1"
+url = "^2.5"
+chrono = { version = "^0.4",  features = ["serde"] }
+reqwest = { version = "^0.13", default-features = false, features = ["json", "multipart", "query", "form"] }
+
+futures-util = "^0.3"
+prost = "^0.14"
+tokio = { version = "^1", features = ["macros", "net", "rt-multi-thread", "sync", "time"] }
+tokio-tungstenite = "^0.30"
+
+[features]
+default = ["rustls"]
+native-tls = ["reqwest/native-tls", "tokio-tungstenite/native-tls"]
+rustls = ["reqwest/rustls", "tokio-tungstenite/rustls-tls-webpki-roots"]
+
+[workspace]
+members = ["examples", "test/sdk_tests"]
