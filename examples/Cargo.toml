@@ -1,0 +1,151 @@
+[package]
+name = "upstox-examples"
+version = "0.0.0"
+edition = "2021"
+publish = false
+autobins = false
+
+[dependencies]
+upstox-client = { path = ".." }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+
+[[bin]]
+name = "bear_butterfly"
+path = "strategies/bearish/code/bear_butterfly.rs"
+
+[[bin]]
+name = "bear_call_spread"
+path = "strategies/bearish/code/bear_call_spread.rs"
+
+[[bin]]
+name = "bear_condor"
+path = "strategies/bearish/code/bear_condor.rs"
+
+[[bin]]
+name = "bear_put_spread"
+path = "strategies/bearish/code/bear_put_spread.rs"
+
+[[bin]]
+name = "buy_put"
+path = "strategies/bearish/code/buy_put.rs"
+
+[[bin]]
+name = "long_calendar_put"
+path = "strategies/bearish/code/long_calendar_put.rs"
+
+[[bin]]
+name = "put_ratio_back_spread"
+path = "strategies/bearish/code/put_ratio_back_spread.rs"
+
+[[bin]]
+name = "risk_reversal"
+path = "strategies/bearish/code/risk_reversal.rs"
+
+[[bin]]
+name = "sell_call"
+path = "strategies/bearish/code/sell_call.rs"
+
+[[bin]]
+name = "short_synthetic_future"
+path = "strategies/bearish/code/short_synthetic_future.rs"
+
+[[bin]]
+name = "bull_butterfly"
+path = "strategies/bullish/code/bull_butterfly.rs"
+
+[[bin]]
+name = "bull_call_spread"
+path = "strategies/bullish/code/bull_call_spread.rs"
+
+[[bin]]
+name = "bull_condor"
+path = "strategies/bullish/code/bull_condor.rs"
+
+[[bin]]
+name = "bull_put_spread"
+path = "strategies/bullish/code/bull_put_spread.rs"
+
+[[bin]]
+name = "buy_call"
+path = "strategies/bullish/code/buy_call.rs"
+
+[[bin]]
+name = "call_ratio_back_spread"
+path = "strategies/bullish/code/call_ratio_back_spread.rs"
+
+[[bin]]
+name = "long_calendar_call"
+path = "strategies/bullish/code/long_calendar_call.rs"
+
+[[bin]]
+name = "long_synthetic_future"
+path = "strategies/bullish/code/long_synthetic_future.rs"
+
+[[bin]]
+name = "range_forward"
+path = "strategies/bullish/code/range_forward.rs"
+
+[[bin]]
+name = "sell_put"
+path = "strategies/bullish/code/sell_put.rs"
+
+[[bin]]
+name = "batman"
+path = "strategies/neutral/code/batman.rs"
+
+[[bin]]
+name = "iron_butterfly"
+path = "strategies/neutral/code/iron_butterfly.rs"
+
+[[bin]]
+name = "short_iron_condor"
+path = "strategies/neutral/code/short_iron_condor.rs"
+
+[[bin]]
+name = "short_straddle"
+path = "strategies/neutral/code/short_straddle.rs"
+
+[[bin]]
+name = "short_strangle"
+path = "strategies/neutral/code/short_strangle.rs"
+
+[[bin]]
+name = "call_ratio_spread"
+path = "strategies/others/code/call_ratio_spread.rs"
+
+[[bin]]
+name = "long_iron_butterfly"
+path = "strategies/others/code/long_iron_butterfly.rs"
+
+[[bin]]
+name = "long_iron_condor"
+path = "strategies/others/code/long_iron_condor.rs"
+
+[[bin]]
+name = "long_straddle"
+path = "strategies/others/code/long_straddle.rs"
+
+[[bin]]
+name = "long_strangle"
+path = "strategies/others/code/long_strangle.rs"
+
+[[bin]]
+name = "put_ratio_spread"
+path = "strategies/others/code/put_ratio_spread.rs"
+
+[[bin]]
+name = "strap"
+path = "strategies/others/code/strap.rs"
+
+[[bin]]
+name = "strip"
+path = "strategies/others/code/strip.rs"
+
+[[bin]]
+name = "market_data_v3"
+path = "websocket/market_data/v3/main.rs"
+
+[[bin]]
+name = "order_updates"
+path = "websocket/order_updates/main.rs"
