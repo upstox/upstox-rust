@@ -5,7 +5,7 @@ edition = "2021"
 publish = false
 
 [dependencies]
-upstox-client = { path = "../.." }
+upstox-rust = { path = "../.." }
 serde = "1"
 serde_json = "1"
 tokio = { version = "1", features = ["full"] }

@@ -1,13 +1,19 @@
 [package]
-name = "upstox-client"
+name = "upstox-rust"
 version = "1.0.0"
 authors = ["Upstox"]
 description = "Official Rust client for the Upstox API"
 repository = "https://github.com/upstox/upstox-rust"
 readme = "README.md"
+keywords = ["upstox", "trading", "stock-market", "nse", "bse"]
+categories = ["api-bindings", "finance"]
+exclude = [".github/", ".openapi-generator/"]
 license = "MIT"
 edition = "2021"
 autoexamples = false
+
+[lib]
+name = "upstox_client"
 
 [dependencies]
 serde = { version = "^1.0", features = ["derive"] }

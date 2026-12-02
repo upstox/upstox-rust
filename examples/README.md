@@ -13,7 +13,7 @@ Use these samples to build trading apps, dashboards, or integrations without gue
 ## Prerequisites
 
 - **Rust** 1.80+ with Cargo
-- **SDK**: add `upstox-client` to your `Cargo.toml` (see the [root README](../README.md)), plus `tokio` (`features = ["full"]`) and `serde_json`, which the samples use
+- **SDK**: `cargo add upstox-rust serde_json` and `cargo add tokio --features full` (see the [root README](../README.md)); the samples print responses with `serde_json`
 - **Upstox developer account** and API credentials (client ID, client secret, redirect URI).
 - **Access token** for authenticated APIs (obtain via [Login API](login/) samples).
 
