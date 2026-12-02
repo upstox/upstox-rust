@@ -11,6 +11,6 @@ Name | Type | Description | Notes
 **instrument_token** | **String** | Key of the instrument | 
 **transaction_type** | **TransactionType** | Indicates whether its a buy or sell order (enum: BUY, SELL) | 
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

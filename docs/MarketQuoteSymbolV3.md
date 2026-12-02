@@ -32,6 +32,6 @@ Name | Type | Description | Notes
 **indicative_imbalance_quantity_market** | Option<**i64**> | The market-order component of the indicative imbalance quantity in the call auction order book | [optional][readonly]
 **cas_eligible** | Option<**bool**> | Whether the symbol is eligible for the call auction session | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

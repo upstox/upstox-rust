@@ -10,6 +10,6 @@ Name | Type | Description | Notes
 **history** | Option<[**Vec<models::BalanceSheetHistoryItem>**](BalanceSheetHistoryItem.md)> | Historical balance sheet entries | [optional][readonly]
 **full_statement** | Option<[**Vec<models::FinancialStatementEntry>**](FinancialStatementEntry.md)> | List of financial statement balance sheet items with historical values | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

@@ -11,6 +11,6 @@ Name | Type | Description | Notes
 **trade_value** | Option<**f64**> | quantity x limit price, or quantity x last traded price for a market order | [optional][readonly]
 **required_margin** | Option<**f64**> | Buy: trade value + brokerage + GST. Sell: 0 | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

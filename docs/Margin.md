@@ -12,6 +12,6 @@ Name | Type | Description | Notes
 **total_margin** | Option<**f64**> | Total margin required for the basket | [optional][readonly]
 **tender_margin** | Option<**f64**> | Tender margin | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

@@ -9,6 +9,6 @@ Name | Type | Description | Notes
 **ipft** | Option<**f64**> | IPF charges | [optional]
 **sebi_turnover** | Option<**f64**> | SEBI turnover charges | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

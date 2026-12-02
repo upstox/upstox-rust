@@ -1,4 +1,4 @@
-# \InstrumentsApi
+# upstox_client::apis::instruments_api
 
 All URIs are relative to *https://api.upstox.com*
 
@@ -11,9 +11,37 @@ Method | HTTP request | Description
 ## search_instrument
 
 > models::SearchInstrumentResponse search_instrument(query, exchanges, segments, instrument_types, expiry, atm_offset, page_number, records)
+
 Search instruments
 
 This API provides the functionality to retrieve the instrument details for searched query
+
+### Example
+
+```rust
+use upstox_client::apis::instruments_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let query = "query_example"; // &str
+    let exchanges = Some("exchanges_example"); // Option<&str> (optional)
+    let segments = Some("segments_example"); // Option<&str> (optional)
+    let instrument_types = Some("instrument_types_example"); // Option<&str> (optional)
+    let expiry = Some("expiry_example"); // Option<&str> (optional)
+    let atm_offset = Some(56); // Option<i32> (optional)
+    let page_number = Some(56); // Option<i32> (optional)
+    let records = Some(56); // Option<i32> (optional)
+
+    // Search instruments
+    match instruments_api::search_instrument(&configuration, query, exchanges, segments, instrument_types, expiry, atm_offset, page_number, records).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling instruments_api::search_instrument: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -42,5 +70,5 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 

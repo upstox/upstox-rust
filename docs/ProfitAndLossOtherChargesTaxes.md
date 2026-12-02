@@ -11,6 +11,6 @@ Name | Type | Description | Notes
 **sebi_turnover** | Option<**f64**> | SEBI turnover | [optional]
 **demat_transaction** | Option<**f64**> | demat transaction charges | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

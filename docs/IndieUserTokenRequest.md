@@ -8,6 +8,6 @@ Name | Type | Description | Notes
 **client_secret** | Option<**String**> | OAuth client secret that is a private secret known only to app and authorization server | [optional]
 **otp_verification_disabled** | Option<**bool**> | To enable/disable otp auth flow | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

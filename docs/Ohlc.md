@@ -9,6 +9,6 @@ Name | Type | Description | Notes
 **low** | Option<**f64**> | The low price of the trading session | [optional][readonly]
 **close** | Option<**f64**> | The close price of the symbol from the previous session of trading | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

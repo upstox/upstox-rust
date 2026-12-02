@@ -12,6 +12,6 @@ Name | Type | Description | Notes
 **secondary_ip_family_members** | Option<[**Vec<models::FamilyMemberData>**](FamilyMemberData.md)> |  | [optional]
 **access_tokens_invalidated** | Option<**bool**> |  | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

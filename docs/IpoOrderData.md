@@ -29,6 +29,6 @@ Name | Type | Description | Notes
 **created_at** | Option<**String**> | When the application was created, in yyyy-MM-dd'T'HH:mm:ss | [optional]
 **last_updated_at** | Option<**String**> | When the application was last updated, in yyyy-MM-dd'T'HH:mm:ss | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

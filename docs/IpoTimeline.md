@@ -13,6 +13,6 @@ Name | Type | Description | Notes
 **listing_date** | Option<**String**> | Date the share lists on the exchange, in yyyy-MM-dd | [optional]
 **mandate_end_date** | Option<**String**> | Last date the UPI mandate can be approved, in yyyy-MM-dd | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

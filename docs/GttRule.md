@@ -10,6 +10,6 @@ Name | Type | Description | Notes
 **trailing_gap** | Option<**f64**> | Optional parameter defining the trailing gap for the GTT order | [optional]
 **market_protection** | Option<**f64**> | Optional parameter defining the market protection percentage for the GTT order | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

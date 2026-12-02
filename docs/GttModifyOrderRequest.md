@@ -9,6 +9,6 @@ Name | Type | Description | Notes
 **rules** | [**Vec<models::GttRule>**](GttRule.md) | List of rules defining the conditions for each leg in the GTT order | 
 **gtt_order_id** | **String** | Unique identifier of the GTT order to be modified | 
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

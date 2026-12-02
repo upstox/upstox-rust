@@ -9,6 +9,6 @@ Name | Type | Description | Notes
 **prev_ohlc** | Option<[**models::OhlcV3**](OhlcV3.md)> |  | [optional]
 **live_ohlc** | Option<[**models::OhlcV3**](OhlcV3.md)> |  | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

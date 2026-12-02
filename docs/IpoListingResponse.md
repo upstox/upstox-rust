@@ -8,6 +8,6 @@ Name | Type | Description | Notes
 **data** | Option<[**Vec<models::IpoListingData>**](IpoListingData.md)> |  | [optional]
 **meta_data** | Option<[**models::IpoMetaData**](IpoMetaData.md)> |  | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

@@ -9,6 +9,6 @@ Name | Type | Description | Notes
 **errors** | Option<[**Vec<models::CancelOrExitOrderErrorData>**](CancelOrExitOrderErrorData.md)> | Error data for cancel or exit order request | [optional]
 **summary** | Option<[**models::BatchExecutionSummary**](BatchExecutionSummary.md)> | Execution summary for cancel or exit order request | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

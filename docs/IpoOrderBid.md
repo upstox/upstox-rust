@@ -9,6 +9,6 @@ Name | Type | Description | Notes
 **amount** | Option<**f64**> | Value of the bid, quantity x price | [optional]
 **message** | Option<**String**> | Message from the exchange for this bid, when one was returned | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

@@ -1,4 +1,4 @@
-# \TradeProfitAndLossApi
+# upstox_client::apis::trade_profit_and_loss_api
 
 All URIs are relative to *https://api.upstox.com*
 
@@ -13,9 +13,33 @@ Method | HTTP request | Description
 ## get_profit_and_loss_charges
 
 > models::GetProfitAndLossChargesResponse get_profit_and_loss_charges(segment, financial_year, from_date, to_date)
+
 Get profit and loss on trades
 
 This API gives the charges incurred by users for their trades
+
+### Example
+
+```rust
+use upstox_client::apis::trade_profit_and_loss_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let segment = "segment_example"; // &str
+    let financial_year = "financial_year_example"; // &str
+    let from_date = Some("from_date_example"); // Option<&str> (optional)
+    let to_date = Some("to_date_example"); // Option<&str> (optional)
+
+    // Get profit and loss on trades
+    match trade_profit_and_loss_api::get_profit_and_loss_charges(&configuration, segment, financial_year, from_date, to_date).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling trade_profit_and_loss_api::get_profit_and_loss_charges: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -40,15 +64,41 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_trade_wise_profit_and_loss_data
 
 > models::GetTradeWiseProfitAndLossDataResponse get_trade_wise_profit_and_loss_data(segment, financial_year, page_number, page_size, from_date, to_date)
+
 Get Trade-wise Profit and Loss Report Data
 
 This API gives the data of the realised Profit and Loss report requested by a user
+
+### Example
+
+```rust
+use upstox_client::apis::trade_profit_and_loss_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let segment = "segment_example"; // &str
+    let financial_year = "financial_year_example"; // &str
+    let page_number = 56; // i32
+    let page_size = 56; // i32
+    let from_date = Some("from_date_example"); // Option<&str> (optional)
+    let to_date = Some("to_date_example"); // Option<&str> (optional)
+
+    // Get Trade-wise Profit and Loss Report Data
+    match trade_profit_and_loss_api::get_trade_wise_profit_and_loss_data(&configuration, segment, financial_year, page_number, page_size, from_date, to_date).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling trade_profit_and_loss_api::get_trade_wise_profit_and_loss_data: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -75,15 +125,39 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_trade_wise_profit_and_loss_meta_data
 
 > models::GetTradeWiseProfitAndLossMetaDataResponse get_trade_wise_profit_and_loss_meta_data(segment, financial_year, from_date, to_date)
+
 Get profit and loss meta data on trades
 
 This API gives the data of the realised Profit and Loss report requested by a user
+
+### Example
+
+```rust
+use upstox_client::apis::trade_profit_and_loss_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let segment = "segment_example"; // &str
+    let financial_year = "financial_year_example"; // &str
+    let from_date = Some("from_date_example"); // Option<&str> (optional)
+    let to_date = Some("to_date_example"); // Option<&str> (optional)
+
+    // Get profit and loss meta data on trades
+    match trade_profit_and_loss_api::get_trade_wise_profit_and_loss_meta_data(&configuration, segment, financial_year, from_date, to_date).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling trade_profit_and_loss_api::get_trade_wise_profit_and_loss_meta_data: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -108,5 +182,5 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 

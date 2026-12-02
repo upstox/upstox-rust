@@ -10,6 +10,6 @@ Name | Type | Description | Notes
 **cash_flow** | Option<[**Vec<models::CashFlowEntry>**](CashFlowEntry.md)> | Cash flow entries grouped by type (Operating, Investing, Financing) | [optional][readonly]
 **full_statement** | Option<[**Vec<models::FinancialStatementEntry>**](FinancialStatementEntry.md)> | List of financial statement cash flow items with historical values | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

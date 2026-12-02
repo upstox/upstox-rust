@@ -8,6 +8,6 @@ Name | Type | Description | Notes
 **unit** | Option<**String**> | Unit of the market capitalisation value | [optional][readonly]
 **formatted** | Option<**String**> | Human-readable formatted market capitalisation | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

@@ -18,6 +18,6 @@ Name | Type | Description | Notes
 **is_amo** | **bool** | Signifies if the order is an After Market Order | 
 **market_protection** | Option<**f64**> | Optional market price protection percentage; -1 lets the exchange decide | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

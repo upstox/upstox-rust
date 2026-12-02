@@ -1,4 +1,4 @@
-# \MarketHolidaysAndTimingsApi
+# upstox_client::apis::market_holidays_and_timings_api
 
 All URIs are relative to *https://api.upstox.com*
 
@@ -23,9 +23,33 @@ Method | HTTP request | Description
 ## get_change_oi_data
 
 > models::AnalyticsResponse get_change_oi_data(instrument_key, expiry, date, interval)
+
 Get Change in OI Data
 
 Fetches change in OI data for the given instrument key, expiry, date and interval.
+
+### Example
+
+```rust
+use upstox_client::apis::market_holidays_and_timings_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let instrument_key = "instrument_key_example"; // &str
+    let expiry = "expiry_example"; // &str
+    let date = "date_example"; // &str
+    let interval = 56; // i32
+
+    // Get Change in OI Data
+    match market_holidays_and_timings_api::get_change_oi_data(&configuration, instrument_key, expiry, date, interval).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling market_holidays_and_timings_api::get_change_oi_data: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -50,15 +74,38 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_dii_data
 
 > models::AnalyticsResponse get_dii_data(data_type, interval, from)
+
 Get DII Data
 
 Fetches DII activity data for the given interval.
+
+### Example
+
+```rust
+use upstox_client::apis::market_holidays_and_timings_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let data_type = "data_type_example"; // &str
+    let interval = "interval_example"; // &str
+    let from = Some("from_example"); // Option<&str> (optional)
+
+    // Get DII Data
+    match market_holidays_and_timings_api::get_dii_data(&configuration, data_type, interval, from).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling market_holidays_and_timings_api::get_dii_data: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -82,15 +129,35 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_exchange_timings
 
 > models::GetExchangeTimingResponse get_exchange_timings(date)
+
 Get Exchange Timings on particular date
 
 This API provides the functionality to retrieve the exchange timings on particular date
+
+### Example
+
+```rust
+use upstox_client::apis::market_holidays_and_timings_api;
+use upstox_client::apis::configuration::Configuration;
+
+#[tokio::main]
+async fn main() {
+    let configuration = Configuration::new();
+    let date = "date_example"; // &str
+
+    // Get Exchange Timings on particular date
+    match market_holidays_and_timings_api::get_exchange_timings(&configuration, date).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling market_holidays_and_timings_api::get_exchange_timings: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -112,15 +179,38 @@ No authorization required
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_fii_data
 
 > models::AnalyticsResponse get_fii_data(data_type, interval, from)
+
 Get FII Data
 
 Fetches FII activity data for the given data type and interval.
+
+### Example
+
+```rust
+use upstox_client::apis::market_holidays_and_timings_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let data_type = "data_type_example"; // &str
+    let interval = "interval_example"; // &str
+    let from = Some("from_example"); // Option<&str> (optional)
+
+    // Get FII Data
+    match market_holidays_and_timings_api::get_fii_data(&configuration, data_type, interval, from).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling market_holidays_and_timings_api::get_fii_data: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -144,15 +234,35 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_holiday
 
 > models::GetHolidayResponse get_holiday(date)
+
 Get Holiday on particular date
 
 This API provides the functionality to retrieve the holiday on particular date
+
+### Example
+
+```rust
+use upstox_client::apis::market_holidays_and_timings_api;
+use upstox_client::apis::configuration::Configuration;
+
+#[tokio::main]
+async fn main() {
+    let configuration = Configuration::new();
+    let date = "date_example"; // &str
+
+    // Get Holiday on particular date
+    match market_holidays_and_timings_api::get_holiday(&configuration, date).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling market_holidays_and_timings_api::get_holiday: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -174,15 +284,34 @@ No authorization required
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_holidays
 
 > models::GetHolidayResponse get_holidays()
+
 Get Holiday list of current year
 
 This API provides the functionality to retrieve the holiday list of current year
+
+### Example
+
+```rust
+use upstox_client::apis::market_holidays_and_timings_api;
+use upstox_client::apis::configuration::Configuration;
+
+#[tokio::main]
+async fn main() {
+    let configuration = Configuration::new();
+
+    // Get Holiday list of current year
+    match market_holidays_and_timings_api::get_holidays(&configuration).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling market_holidays_and_timings_api::get_holidays: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -201,15 +330,36 @@ No authorization required
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_market_status
 
 > models::GetMarketStatusResponse get_market_status(exchange)
+
 Get Market status for particular exchange
 
 This API provides the functionality to retrieve the market status for particular exchange
+
+### Example
+
+```rust
+use upstox_client::apis::market_holidays_and_timings_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let exchange = "exchange_example"; // &str
+
+    // Get Market status for particular exchange
+    match market_holidays_and_timings_api::get_market_status(&configuration, exchange).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling market_holidays_and_timings_api::get_market_status: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -231,15 +381,39 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_max_pain_data
 
 > models::AnalyticsResponse get_max_pain_data(instrument_key, expiry, date, bucket_interval)
+
 Get Max Pain Data
 
 Fetches Max Pain data for the given instrument key, expiry, date and bucket interval.
+
+### Example
+
+```rust
+use upstox_client::apis::market_holidays_and_timings_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let instrument_key = "instrument_key_example"; // &str
+    let expiry = "expiry_example"; // &str
+    let date = "date_example"; // &str
+    let bucket_interval = 56; // i32
+
+    // Get Max Pain Data
+    match market_holidays_and_timings_api::get_max_pain_data(&configuration, instrument_key, expiry, date, bucket_interval).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling market_holidays_and_timings_api::get_max_pain_data: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -264,15 +438,38 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_oi_data
 
 > models::AnalyticsResponse get_oi_data(instrument_key, expiry, date)
+
 Get OI Data
 
 Fetches OI data for the given instrument key, expiry and date.
+
+### Example
+
+```rust
+use upstox_client::apis::market_holidays_and_timings_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let instrument_key = "instrument_key_example"; // &str
+    let expiry = "expiry_example"; // &str
+    let date = "date_example"; // &str
+
+    // Get OI Data
+    match market_holidays_and_timings_api::get_oi_data(&configuration, instrument_key, expiry, date).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling market_holidays_and_timings_api::get_oi_data: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -296,15 +493,39 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_pcr_data
 
 > models::AnalyticsResponse get_pcr_data(instrument_key, expiry, date, bucket_interval)
+
 Get PCR Data
 
 Fetches PCR (Put-Call Ratio) data for the given instrument key, expiry, date and bucket interval.
+
+### Example
+
+```rust
+use upstox_client::apis::market_holidays_and_timings_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let instrument_key = "instrument_key_example"; // &str
+    let expiry = "expiry_example"; // &str
+    let date = "date_example"; // &str
+    let bucket_interval = 56; // i32
+
+    // Get PCR Data
+    match market_holidays_and_timings_api::get_pcr_data(&configuration, instrument_key, expiry, date, bucket_interval).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling market_holidays_and_timings_api::get_pcr_data: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -329,15 +550,39 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_smartlist_futures
 
 > models::AnalyticsResponse get_smartlist_futures(asset_type, category, page_number, page_size)
+
 Get Smartlist Futures
 
 Fetches the smartlist of futures for the given asset type and category.
+
+### Example
+
+```rust
+use upstox_client::apis::market_holidays_and_timings_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let asset_type = Some("asset_type_example"); // Option<&str> (optional)
+    let category = Some("category_example"); // Option<&str> (optional)
+    let page_number = Some(56); // Option<i32> (optional)
+    let page_size = Some(56); // Option<i32> (optional)
+
+    // Get Smartlist Futures
+    match market_holidays_and_timings_api::get_smartlist_futures(&configuration, asset_type, category, page_number, page_size).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling market_holidays_and_timings_api::get_smartlist_futures: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -362,15 +607,37 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_smartlist_mtf
 
 > models::AnalyticsResponse get_smartlist_mtf(page_number, page_size)
+
 Get Smartlist MTF
 
 Fetches the smartlist of MTF (Margin Trade Funding) stocks. Prices are enriched with live LTP data.
+
+### Example
+
+```rust
+use upstox_client::apis::market_holidays_and_timings_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let page_number = Some(56); // Option<i32> (optional)
+    let page_size = Some(56); // Option<i32> (optional)
+
+    // Get Smartlist MTF
+    match market_holidays_and_timings_api::get_smartlist_mtf(&configuration, page_number, page_size).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling market_holidays_and_timings_api::get_smartlist_mtf: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -393,15 +660,39 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_smartlist_options
 
 > models::AnalyticsResponse get_smartlist_options(asset_type, category, page_number, page_size)
+
 Get Smartlist Options
 
 Fetches the smartlist of options for the given asset type and category.
+
+### Example
+
+```rust
+use upstox_client::apis::market_holidays_and_timings_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let asset_type = Some("asset_type_example"); // Option<&str> (optional)
+    let category = Some("category_example"); // Option<&str> (optional)
+    let page_number = Some(56); // Option<i32> (optional)
+    let page_size = Some(56); // Option<i32> (optional)
+
+    // Get Smartlist Options
+    match market_holidays_and_timings_api::get_smartlist_options(&configuration, asset_type, category, page_number, page_size).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling market_holidays_and_timings_api::get_smartlist_options: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -426,5 +717,5 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 

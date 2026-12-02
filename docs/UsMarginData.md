@@ -10,6 +10,6 @@ Name | Type | Description | Notes
 **required_margin** | Option<**f64**> | Sum of required margin across the orders | [optional][readonly]
 **available_to_invest** | Option<**f64**> | Buying power in the US wallet | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

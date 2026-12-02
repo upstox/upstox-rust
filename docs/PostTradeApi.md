@@ -1,4 +1,4 @@
-# \PostTradeApi
+# upstox_client::apis::post_trade_api
 
 All URIs are relative to *https://api.upstox.com*
 
@@ -11,9 +11,34 @@ Method | HTTP request | Description
 ## get_trades_by_date_range
 
 > models::TradeHistoryResponse get_trades_by_date_range(start_date, end_date, page_number, page_size, segment)
+
 Get historical trades
 
 This API retrieves the trade history for a specified time interval.
+
+### Example
+
+```rust
+use upstox_client::apis::post_trade_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let start_date = "start_date_example"; // &str
+    let end_date = "end_date_example"; // &str
+    let page_number = 56; // i32
+    let page_size = 56; // i32
+    let segment = Some("segment_example"); // Option<&str> (optional)
+
+    // Get historical trades
+    match post_trade_api::get_trades_by_date_range(&configuration, start_date, end_date, page_number, page_size, segment).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling post_trade_api::get_trades_by_date_range: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -39,5 +64,5 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 

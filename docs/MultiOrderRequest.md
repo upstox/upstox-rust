@@ -19,6 +19,6 @@ Name | Type | Description | Notes
 **correlation_id** | **String** | A unique identifier for tracking individual orders within the batch | 
 **market_protection** | Option<**f64**> | Optional parameter defining the market protection percentage for the multi order | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

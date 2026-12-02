@@ -25,6 +25,6 @@ Name | Type | Description | Notes
 **t1_quantity** | Option<**i32**> | Quantity on T+1 day after order execution | [optional][readonly]
 **exchange** | Option<**Exchange**> | Exchange of the trading symbol (enum: NSE, NFO, CDS, BSE, BFO, BCD, MCX, NSCOM, NSE_EG) | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

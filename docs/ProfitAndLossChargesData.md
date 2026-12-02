@@ -9,6 +9,6 @@ Name | Type | Description | Notes
 **taxes** | Option<[**models::ProfitAndLossChargesTaxes**](ProfitAndLossChargesTaxes.md)> | Taxes levied on order | [optional][readonly]
 **charges** | Option<[**models::ProfitAndLossOtherChargesTaxes**](ProfitAndLossOtherChargesTaxes.md)> | Other charges levied | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

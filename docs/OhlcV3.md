@@ -11,6 +11,6 @@ Name | Type | Description | Notes
 **volume** | Option<**i64**> | The volume of the symbol traded in the session | [optional][readonly]
 **ts** | Option<**i64**> | Starting timestamp of candle | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

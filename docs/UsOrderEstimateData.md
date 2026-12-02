@@ -13,6 +13,6 @@ Name | Type | Description | Notes
 **total_charges** | Option<**f64**> | Sum of the charges above | [optional][readonly]
 **estimated_total** | Option<**f64**> | Buy: trade value plus charges. Sell: trade value minus charges. Null when the estimate carries no charges | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

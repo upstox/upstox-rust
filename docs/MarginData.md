@@ -8,6 +8,6 @@ Name | Type | Description | Notes
 **required_margin** | Option<**f64**> | Total margin required to execute the orders | [optional][readonly]
 **final_margin** | Option<**f64**> | Total margin after margin benefit | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

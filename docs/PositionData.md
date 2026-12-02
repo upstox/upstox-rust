@@ -34,6 +34,6 @@ Name | Type | Description | Notes
 **buy_price** | Option<**f64**> | Average price at which quantities were bought | [optional][readonly]
 **sell_price** | Option<**f64**> | Average price at which quantities were sold | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

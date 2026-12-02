@@ -20,6 +20,6 @@ Name | Type | Description | Notes
 **order_ref_id** | Option<**String**> | The order reference ID for which the order must be modified | [optional][readonly]
 **order_timestamp** | Option<**String**> | User readable timestamp at which the order was placed | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

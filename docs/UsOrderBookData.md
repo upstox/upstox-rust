@@ -28,6 +28,6 @@ Name | Type | Description | Notes
 **exchange_timestamp** | Option<**String**> | When the order was last updated, IST, yyyy-MM-dd HH:mm:ss | [optional][readonly]
 **is_amo** | Option<**bool**> |  | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

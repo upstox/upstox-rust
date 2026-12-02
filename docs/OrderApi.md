@@ -1,4 +1,4 @@
-# \OrderApi
+# upstox_client::apis::order_api
 
 All URIs are relative to *https://api.upstox.com*
 
@@ -21,9 +21,32 @@ Method | HTTP request | Description
 ## cancel_multi_order
 
 > models::CancelOrExitMultiOrderResponse cancel_multi_order(tag, segment, x_algo_name)
+
 Cancel multi order
 
 API to cancel all the open or pending orders which can be applied to both AMO and regular orders.
+
+### Example
+
+```rust
+use upstox_client::apis::order_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let tag = Some("tag_example"); // Option<&str> (optional)
+    let segment = Some("segment_example"); // Option<&str> (optional)
+    let x_algo_name = Some("x_algo_name_example"); // Option<&str> (optional)
+
+    // Cancel multi order
+    match order_api::cancel_multi_order(&configuration, tag, segment, x_algo_name).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling order_api::cancel_multi_order: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -47,15 +70,37 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## cancel_order
 
 > models::CancelOrderResponse cancel_order(order_id, x_algo_name)
+
 Cancel order
 
 Cancel order API can be used for two purposes: Cancelling an open order which could be an AMO or a normal order It is also used to EXIT a CO or OCO(bracket order)
+
+### Example
+
+```rust
+use upstox_client::apis::order_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let order_id = "order_id_example"; // &str
+    let x_algo_name = Some("x_algo_name_example"); // Option<&str> (optional)
+
+    // Cancel order
+    match order_api::cancel_order(&configuration, order_id, x_algo_name).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling order_api::cancel_order: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -78,15 +123,38 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## exit_positions
 
 > models::CancelOrExitMultiOrderResponse exit_positions(tag, segment, x_algo_name)
+
 Exit all positions
 
 This API provides the functionality to exit all the positions 
+
+### Example
+
+```rust
+use upstox_client::apis::order_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let tag = Some("tag_example"); // Option<&str> (optional)
+    let segment = Some("segment_example"); // Option<&str> (optional)
+    let x_algo_name = Some("x_algo_name_example"); // Option<&str> (optional)
+
+    // Exit all positions
+    match order_api::exit_positions(&configuration, tag, segment, x_algo_name).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling order_api::exit_positions: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -110,15 +178,35 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_order_book
 
 > models::GetOrderBookResponse get_order_book()
+
 Get order book
 
 This API provides the list of orders placed by the user. The orders placed by the user is transient for a day and is cleared by the end of the trading session. This API returns all states of the orders, namely, open, pending, and filled ones.
+
+### Example
+
+```rust
+use upstox_client::apis::order_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+
+    // Get order book
+    match order_api::get_order_book(&configuration).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling order_api::get_order_book: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -137,15 +225,37 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_order_details
 
 > models::GetOrderResponse get_order_details(order_id, tag)
+
 Get order history
 
 This API provides the details of the particular order the user has placed. The orders placed by the user is transient for a day and are cleared by the end of the trading session. This API returns all states of the orders, namely, open, pending, and filled ones.  The order history can be requested either using order_id or tag.  If both the options are passed, the history of the order which precisely matches both the order_id and tag will be returned in the response.  If only the tag is passed, the history of all the associated orders which matches the tag will be shared in the response.
+
+### Example
+
+```rust
+use upstox_client::apis::order_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let order_id = Some("order_id_example"); // Option<&str> (optional)
+    let tag = Some("tag_example"); // Option<&str> (optional)
+
+    // Get order history
+    match order_api::get_order_details(&configuration, order_id, tag).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling order_api::get_order_details: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -168,15 +278,36 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_order_status
 
 > models::GetOrderDetailsResponse get_order_status(order_id)
+
 Get order details
 
 This API provides the recent detail of the particular order the user has placed. The orders placed by the user is transient for a day and are cleared by the end of the trading session.\\n\\nThe order details can be requested using order_id.  
+
+### Example
+
+```rust
+use upstox_client::apis::order_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let order_id = Some("order_id_example"); // Option<&str> (optional)
+
+    // Get order details
+    match order_api::get_order_status(&configuration, order_id).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling order_api::get_order_status: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -198,15 +329,35 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_trade_history
 
 > models::GetTradeResponse get_trade_history()
+
 Get trades
 
 Retrieve the trades executed for the day
+
+### Example
+
+```rust
+use upstox_client::apis::order_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+
+    // Get trades
+    match order_api::get_trade_history(&configuration).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling order_api::get_trade_history: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -225,15 +376,36 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## get_trades_by_order
 
 > models::GetTradeResponse get_trades_by_order(order_id)
+
 Get trades for order
 
 Retrieve the trades executed for an order
+
+### Example
+
+```rust
+use upstox_client::apis::order_api;
+use upstox_client::upstox;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let order_id = "order_id_example"; // &str
+
+    // Get trades for order
+    match order_api::get_trades_by_order(&configuration, order_id).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling order_api::get_trades_by_order: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -255,15 +427,38 @@ OAUTH2
 - **Content-Type**: Not defined
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## modify_order
 
 > models::ModifyOrderResponse modify_order(modify_order_request, x_algo_name)
+
 Modify order
 
 This API allows you to modify an order. For modification orderId is mandatory. With orderId you need to send the optional parameter which needs to be modified. In case the optional parameters aren't sent, the default will be considered from the original order
+
+### Example
+
+```rust
+use upstox_client::apis::order_api;
+use upstox_client::upstox;
+use upstox_client::models;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let modify_order_request = models::ModifyOrderRequest::default(); // models::ModifyOrderRequest
+    let x_algo_name = Some("x_algo_name_example"); // Option<&str> (optional)
+
+    // Modify order
+    match order_api::modify_order(&configuration, modify_order_request, x_algo_name).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling order_api::modify_order: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -286,15 +481,39 @@ OAUTH2
 - **Content-Type**: application/json
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## place_multi_order
 
 > models::MultiOrderResponse place_multi_order(multi_order_request, origin, x_algo_name)
+
 Place multi order
 
 This API allows you to place multiple orders to the exchange via Upstox.
+
+### Example
+
+```rust
+use upstox_client::apis::order_api;
+use upstox_client::upstox;
+use upstox_client::models;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let multi_order_request = vec![models::MultiOrderRequest::default()]; // Vec<models::MultiOrderRequest>
+    let origin = Some("origin_example"); // Option<&str> (optional)
+    let x_algo_name = Some("x_algo_name_example"); // Option<&str> (optional)
+
+    // Place multi order
+    match order_api::place_multi_order(&configuration, multi_order_request, origin, x_algo_name).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling order_api::place_multi_order: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -318,15 +537,38 @@ OAUTH2
 - **Content-Type**: application/json
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 
 
 ## place_order
 
 > models::PlaceOrderResponse place_order(place_order_request, x_algo_name)
+
 Place order
 
 This API allows you to place an order to the exchange via Upstox.
+
+### Example
+
+```rust
+use upstox_client::apis::order_api;
+use upstox_client::upstox;
+use upstox_client::models;
+
+#[tokio::main]
+async fn main() {
+    // Configure OAuth2 access token for authorization: OAUTH2
+    let configuration = upstox::client("YOUR_ACCESS_TOKEN");
+    let place_order_request = models::PlaceOrderRequest::default(); // models::PlaceOrderRequest
+    let x_algo_name = Some("x_algo_name_example"); // Option<&str> (optional)
+
+    // Place order
+    match order_api::place_order(&configuration, place_order_request, x_algo_name).await {
+        Ok(response) => println!("{response:?}"),
+        Err(e) => eprintln!("Exception when calling order_api::place_order: {e}"),
+    }
+}
+```
 
 ### Parameters
 
@@ -349,5 +591,5 @@ OAUTH2
 - **Content-Type**: application/json
 - **Accept**: application/json, */*
 
-[[Back to top]](#) [Back to API list] [Back to Model list] [Back to README]
+[[Back to top]](#) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to README]](../README.md)
 

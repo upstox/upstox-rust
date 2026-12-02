@@ -15,6 +15,6 @@ Name | Type | Description | Notes
 **buy_amount** | Option<**f64**> | Total buy amount | [optional][readonly]
 **sell_amount** | Option<**f64**> | Total sell amount | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

@@ -19,6 +19,6 @@ Name | Type | Description | Notes
 **current_value** | Option<**f64**> | quantity x last_price, in USD | [optional][readonly]
 **day_pnl** | Option<**f64**> | Today's P&L in USD: quantity x (last_price minus previous_close), negated for a short | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

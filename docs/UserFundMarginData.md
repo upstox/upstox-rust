@@ -12,6 +12,6 @@ Name | Type | Description | Notes
 **available_margin** | Option<**f64**> | Total margin available for trading | [optional][readonly]
 **exposure_margin** | Option<**f64**> | Amount blocked on futures and options towards Exposure | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

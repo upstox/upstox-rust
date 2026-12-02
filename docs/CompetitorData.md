@@ -10,6 +10,6 @@ Name | Type | Description | Notes
 **sector_market_cap_usd** | Option<[**models::SectorMarketCapAmount**](SectorMarketCapAmount.md)> | Sector market capitalisation in USD | [optional][readonly]
 **instrument_key** | Option<**String**> | Instrument key of the competitor company | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

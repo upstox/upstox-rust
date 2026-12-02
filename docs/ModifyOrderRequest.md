@@ -13,6 +13,6 @@ Name | Type | Description | Notes
 **trigger_price** | **f64** | If the order is a stop loss order then the trigger price to be set is mentioned here | 
 **market_protection** | Option<**f64**> | Optional market price protection percentage; -1 lets the exchange decide | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

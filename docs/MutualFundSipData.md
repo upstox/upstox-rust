@@ -23,6 +23,6 @@ Name | Type | Description | Notes
 **trigger_price** | Option<**f64**> | Trigger price when applicable. | [optional]
 **sip_type** | Option<**String**> | SIP channel/type (e.g. sip, amc_sip). | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

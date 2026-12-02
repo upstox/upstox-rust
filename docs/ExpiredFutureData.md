@@ -20,6 +20,6 @@ Name | Type | Description | Notes
 **underlying_symbol** | Option<**String**> | Symbol of the underlying asset | [optional]
 **minimum_lot** | Option<**i64**> | Minimum lot size | [optional]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

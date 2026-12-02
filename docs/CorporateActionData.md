@@ -10,6 +10,6 @@ Name | Type | Description | Notes
 **ratio** | Option<**String**> | Ratio for bonus or split actions | [optional][readonly]
 **event_details** | Option<[**Vec<models::CorporateActionEventDetail>**](CorporateActionEventDetail.md)> | Detailed event fields for the corporate action | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 

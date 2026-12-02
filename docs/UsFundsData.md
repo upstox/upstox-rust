@@ -14,6 +14,6 @@ Name | Type | Description | Notes
 **cash_inr** | Option<**f64**> | cash x exchange_rate | [optional][readonly]
 **unsettled_cash_inr** | Option<**f64**> | unsettled_cash x exchange_rate | [optional][readonly]
 
-[Back to Model list] [Back to API list] [Back to README]
+[[Back to Model list]](API_REFERENCE.md#documentation-for-models) [[Back to API list]](API_REFERENCE.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
 
