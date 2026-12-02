@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct OptionStrikeData {
     #[serde(rename = "expiry", skip_serializing_if = "Option::is_none")]
-    pub expiry: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub expiry: Option<String>,
     #[serde(rename = "pcr", skip_serializing_if = "Option::is_none")]
     pub pcr: Option<f64>,
     #[serde(rename = "strike_price", skip_serializing_if = "Option::is_none")]

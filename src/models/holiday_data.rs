@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct HolidayData {
     #[serde(rename = "date", skip_serializing_if = "Option::is_none")]
-    pub date: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub date: Option<String>,
     #[serde(rename = "description", skip_serializing_if = "Option::is_none")]
     pub description: Option<String>,
     #[serde(rename = "holiday_type", skip_serializing_if = "Option::is_none")]

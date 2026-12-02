@@ -19044,8 +19044,7 @@
       "type": "string"
      },
      "expiry": {
-      "type": "string",
-      "format": "date-time"
+      "type": "string"
      },
      "country": {
       "type": "string"
@@ -19099,8 +19098,7 @@
       "type": "string"
      },
      "last_trading_date": {
-      "type": "string",
-      "format": "date-time"
+      "type": "string"
      },
      "strike_price": {
       "type": "number",
@@ -19251,8 +19249,7 @@
     "type": "object",
     "properties": {
      "expiry": {
-      "type": "string",
-      "format": "date-time"
+      "type": "string"
      },
      "pcr": {
       "type": "number",
@@ -19769,8 +19766,7 @@
     "type": "object",
     "properties": {
      "date": {
-      "type": "string",
-      "format": "date-time"
+      "type": "string"
      },
      "description": {
       "type": "string"

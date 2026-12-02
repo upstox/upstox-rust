@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**expiry** | Option<**chrono::DateTime<chrono::FixedOffset>**> |  | [optional]
+**expiry** | Option<**String**> |  | [optional]
 **pcr** | Option<**f64**> |  | [optional]
 **strike_price** | Option<**f64**> |  | [optional]
 **underlying_key** | Option<**String**> |  | [optional]

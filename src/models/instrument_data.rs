@@ -22,7 +22,7 @@ pub struct InstrumentData {
     #[serde(rename = "isin", skip_serializing_if = "Option::is_none")]
     pub isin: Option<String>,
     #[serde(rename = "expiry", skip_serializing_if = "Option::is_none")]
-    pub expiry: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub expiry: Option<String>,
     #[serde(rename = "country", skip_serializing_if = "Option::is_none")]
     pub country: Option<String>,
     #[serde(rename = "latency", skip_serializing_if = "Option::is_none")]
@@ -56,7 +56,7 @@ pub struct InstrumentData {
     #[serde(rename = "underlying_symbol", skip_serializing_if = "Option::is_none")]
     pub underlying_symbol: Option<String>,
     #[serde(rename = "last_trading_date", skip_serializing_if = "Option::is_none")]
-    pub last_trading_date: Option<chrono::DateTime<chrono::FixedOffset>>,
+    pub last_trading_date: Option<String>,
     #[serde(rename = "strike_price", skip_serializing_if = "Option::is_none")]
     pub strike_price: Option<f64>,
     #[serde(rename = "price_quote_unit", skip_serializing_if = "Option::is_none")]
