@@ -7813,7 +7813,7 @@
   "/v2/market/smartlist/options": {
    "get": {
     "tags": [
-     "Market Holidays and Timings"
+     "Market"
     ],
     "summary": "Get Smartlist Options",
     "description": "Fetches the smartlist of options for the given asset type and category.",
@@ -7964,7 +7964,7 @@
   "/v2/market/smartlist/mtf": {
    "get": {
     "tags": [
-     "Market Holidays and Timings"
+     "Market"
     ],
     "summary": "Get Smartlist MTF",
     "description": "Fetches the smartlist of MTF (Margin Trade Funding) stocks. Prices are enriched with live LTP data.",
@@ -8095,7 +8095,7 @@
   "/v2/market/smartlist/futures": {
    "get": {
     "tags": [
-     "Market Holidays and Timings"
+     "Market"
     ],
     "summary": "Get Smartlist Futures",
     "description": "Fetches the smartlist of futures for the given asset type and category.",
@@ -8246,7 +8246,7 @@
   "/v2/market/pcr": {
    "get": {
     "tags": [
-     "Market Holidays and Timings"
+     "Market"
     ],
     "summary": "Get PCR Data",
     "description": "Fetches PCR (Put-Call Ratio) data for the given instrument key, expiry, date and bucket interval.",
@@ -8396,7 +8396,7 @@
   "/v2/market/oi": {
    "get": {
     "tags": [
-     "Market Holidays and Timings"
+     "Market"
     ],
     "summary": "Get OI Data",
     "description": "Fetches OI data for the given instrument key, expiry and date.",
@@ -8535,7 +8535,7 @@
   "/v2/market/max-pain": {
    "get": {
     "tags": [
-     "Market Holidays and Timings"
+     "Market"
     ],
     "summary": "Get Max Pain Data",
     "description": "Fetches Max Pain data for the given instrument key, expiry, date and bucket interval.",
@@ -8880,7 +8880,7 @@
   "/v2/market/fii": {
    "get": {
     "tags": [
-     "Market Holidays and Timings"
+     "Market"
     ],
     "summary": "Get FII Data",
     "description": "Fetches FII activity data for the given data type and interval.",
@@ -9019,7 +9019,7 @@
   "/v2/market/dii": {
    "get": {
     "tags": [
-     "Market Holidays and Timings"
+     "Market"
     ],
     "summary": "Get DII Data",
     "description": "Fetches DII activity data for the given interval.",
@@ -9158,7 +9158,7 @@
   "/v2/market/change-oi": {
    "get": {
     "tags": [
-     "Market Holidays and Timings"
+     "Market"
     ],
     "summary": "Get Change in OI Data",
     "description": "Fetches change in OI data for the given instrument key, expiry, date and interval.",

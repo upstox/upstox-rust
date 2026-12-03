@@ -171,7 +171,8 @@ Modules, functions and models are listed in [docs/API_REFERENCE.md](docs/API_REF
 | [`options_api`](docs/OptionsApi.md) | option contracts and put/call option chain |
 | [`expired_instrument_api`](docs/ExpiredInstrumentApi.md) | expiries, expired contracts and their candles |
 | [`instruments_api`](docs/InstrumentsApi.md) | instrument search |
-| [`market_holidays_and_timings_api`](docs/MarketHolidaysAndTimingsApi.md) | market status, holidays, timings, OI/PCR/max pain/FII/DII analytics and smartlists |
+| [`market_holidays_and_timings_api`](docs/MarketHolidaysAndTimingsApi.md) | market status, holidays and timings |
+| [`market_api`](docs/MarketApi.md) | OI/PCR/max pain/FII/DII analytics and smartlists |
 | [`portfolio_api`](docs/PortfolioApi.md) | positions, MTF positions, holdings and position conversion |
 | [`user_api`](docs/UserApi.md) | profile, funds and margin, kill switch, static IPs, payin and payout |
 | [`charge_api`](docs/ChargeApi.md) | brokerage and margin |

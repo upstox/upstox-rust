@@ -141,6 +141,7 @@ docs/Margin.md
 docs/MarginData.md
 docs/MarginFromPledge.md
 docs/MarginRequest.md
+docs/MarketApi.md
 docs/MarketData.md
 docs/MarketHolidaysAndTimingsApi.md
 docs/MarketQuoteApi.md
@@ -274,6 +275,7 @@ src/apis/history_v3_api.rs
 src/apis/instruments_api.rs
 src/apis/ipo_api.rs
 src/apis/login_api.rs
+src/apis/market_api.rs
 src/apis/market_holidays_and_timings_api.rs
 src/apis/market_quote_api.rs
 src/apis/market_quote_v3_api.rs

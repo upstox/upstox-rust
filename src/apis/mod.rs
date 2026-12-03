@@ -119,6 +119,7 @@ pub mod history_v3_api;
 pub mod ipo_api;
 pub mod instruments_api;
 pub mod login_api;
+pub mod market_api;
 pub mod market_holidays_and_timings_api;
 pub mod market_quote_api;
 pub mod market_quote_v3_api;

@@ -12,7 +12,7 @@ use serde_json::Value;
 use upstox_client::apis::configuration::Configuration;
 use upstox_client::apis::{
     charge_api, expired_instrument_api, fundamentals_api, history_api, history_v3_api, instruments_api, ipo_api,
-    login_api, market_holidays_and_timings_api as market_api, market_quote_api, market_quote_v3_api, mutual_fund_api,
+    login_api, market_api, market_holidays_and_timings_api, market_quote_api, market_quote_v3_api, mutual_fund_api,
     news_api, options_api, order_api, order_v3_api, portfolio_api, post_trade_api, trade_profit_and_loss_api,
     us_market_holidays_and_timings_api as us_market_api, us_stocks_charges_api, us_stocks_funds_api,
     us_stocks_order_api, us_stocks_portfolio_api, user_api,
@@ -91,6 +91,28 @@ fn in_market_hours() -> bool {
     let secs = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs());
     let minute = (secs + 5 * 3600 + 1800) % 86_400 / 60;
     (9 * 60..=15 * 60 + 30).contains(&minute)
+}
+
+/// Today's date in IST as YYYY-MM-DD.
+fn today_ist() -> String {
+    let secs = SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |d| d.as_secs());
+    // Days since 1970-01-01 to a civil date (Howard Hinnant's days_from_civil inverse)
+    let z = ((secs + 5 * 3600 + 1800) / 86_400) as i64 + 719_468;
+    let era = z.div_euclid(146_097);
+    let doe = z - era * 146_097;
+    let yoe = (doe - doe / 1460 + doe / 36_524 - doe / 146_096) / 365;
+    let doy = doe - (365 * yoe + yoe / 4 - yoe / 100);
+    let mp = (5 * doy + 2) / 153;
+    let day = doy - (153 * mp + 2) / 5 + 1;
+    let month = if mp < 10 { mp + 3 } else { mp - 9 };
+    let year = yoe + era * 400 + i64::from(month <= 2);
+    format!("{year:04}-{month:02}-{day:02}")
+}
+
+/// Nearest NIFTY option expiry on or after today, from the live option contracts.
+async fn nearest_nifty_expiry(c: &Configuration, today: &str) -> Option<String> {
+    let contracts = options_api::get_option_contracts(c, NIFTY_KEY, None).await.ok()?.data?;
+    contracts.into_iter().filter_map(|i| i.expiry).filter(|e| e.as_str() >= today).min()
 }
 
 // ---- request bodies ----------------------------------------------------------
@@ -298,10 +320,10 @@ async fn market_quote(r: &mut Runner, c: &Configuration) {
 /// MarketHolidaysAndTimingsApi block.
 async fn market_timings(r: &mut Runner, c: &Configuration) {
     let exc = "Exception when calling MarketHolidaysAndTimingsApi";
-    r.ok(&market_api::get_holidays(c).await, exc, "error in get holidays");
-    r.ok(&market_api::get_holiday(c, "2024-01-22").await, exc, "error in get holiday on a date");
-    r.ok(&market_api::get_exchange_timings(c, "2024-01-22").await, exc, "error get exchange timings");
-    r.ok(&market_api::get_market_status(c, "NSE").await, exc, "error get market status");
+    r.ok(&market_holidays_and_timings_api::get_holidays(c).await, exc, "error in get holidays");
+    r.ok(&market_holidays_and_timings_api::get_holiday(c, "2024-01-22").await, exc, "error in get holiday on a date");
+    r.ok(&market_holidays_and_timings_api::get_exchange_timings(c, "2024-01-22").await, exc, "error get exchange timings");
+    r.ok(&market_holidays_and_timings_api::get_market_status(c, "NSE").await, exc, "error get market status");
 }
 
 /// OrderApiV3 block: GTT orders and v3 place/modify/cancel.
@@ -600,9 +622,13 @@ async fn fundamentals(r: &mut Runner, c: &Configuration) {
          "FundamentalsApi->get_share_holdings not returning success");
 }
 
-/// Python's MarketApi analytics block (OI, PCR, max pain, FII/DII); Rust serves it from market_holidays_and_timings_api.
+/// MarketApi analytics block (OI, PCR, max pain, FII/DII).
 async fn market_analytics(r: &mut Runner, c: &Configuration) {
-    let (expiry, date) = ("2026-05-29", "2026-05-12");
+    // Python's fixed dates go stale (success with null data); use the live nearest expiry instead
+    let date = &today_ist();
+    let expiry = nearest_nifty_expiry(c, date).await;
+    r.model(expiry.is_some(), "MarketApi analytics: no upcoming NIFTY expiry from get_option_contracts");
+    let Some(expiry) = &expiry else { return };
     r.ok(&market_api::get_oi_data(c, NIFTY_KEY, expiry, date).await,
          "Exception when calling MarketApi->get_oi_data", "MarketApi->get_oi_data not returning success");
     r.ok(&market_api::get_change_oi_data(c, NIFTY_KEY, expiry, date, 5).await,

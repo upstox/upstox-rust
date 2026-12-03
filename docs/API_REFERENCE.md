@@ -58,19 +58,19 @@ Class | Method | HTTP request | Description
 *LoginApi* | [**init_token_request_for_indie_user**](LoginApi.md#init_token_request_for_indie_user) | **POST** /v3/login/auth/token/request/{client_id} | Init token API
 *LoginApi* | [**logout**](LoginApi.md#logout) | **DELETE** /v2/logout | Logout
 *LoginApi* | [**token**](LoginApi.md#token) | **POST** /v2/login/authorization/token | Get token API
-*MarketHolidaysAndTimingsApi* | [**get_change_oi_data**](MarketHolidaysAndTimingsApi.md#get_change_oi_data) | **GET** /v2/market/change-oi | Get Change in OI Data
-*MarketHolidaysAndTimingsApi* | [**get_dii_data**](MarketHolidaysAndTimingsApi.md#get_dii_data) | **GET** /v2/market/dii | Get DII Data
+*MarketApi* | [**get_change_oi_data**](MarketApi.md#get_change_oi_data) | **GET** /v2/market/change-oi | Get Change in OI Data
+*MarketApi* | [**get_dii_data**](MarketApi.md#get_dii_data) | **GET** /v2/market/dii | Get DII Data
+*MarketApi* | [**get_fii_data**](MarketApi.md#get_fii_data) | **GET** /v2/market/fii | Get FII Data
+*MarketApi* | [**get_max_pain_data**](MarketApi.md#get_max_pain_data) | **GET** /v2/market/max-pain | Get Max Pain Data
+*MarketApi* | [**get_oi_data**](MarketApi.md#get_oi_data) | **GET** /v2/market/oi | Get OI Data
+*MarketApi* | [**get_pcr_data**](MarketApi.md#get_pcr_data) | **GET** /v2/market/pcr | Get PCR Data
+*MarketApi* | [**get_smartlist_futures**](MarketApi.md#get_smartlist_futures) | **GET** /v2/market/smartlist/futures | Get Smartlist Futures
+*MarketApi* | [**get_smartlist_mtf**](MarketApi.md#get_smartlist_mtf) | **GET** /v2/market/smartlist/mtf | Get Smartlist MTF
+*MarketApi* | [**get_smartlist_options**](MarketApi.md#get_smartlist_options) | **GET** /v2/market/smartlist/options | Get Smartlist Options
 *MarketHolidaysAndTimingsApi* | [**get_exchange_timings**](MarketHolidaysAndTimingsApi.md#get_exchange_timings) | **GET** /v2/market/timings/{date} | Get Exchange Timings on particular date
-*MarketHolidaysAndTimingsApi* | [**get_fii_data**](MarketHolidaysAndTimingsApi.md#get_fii_data) | **GET** /v2/market/fii | Get FII Data
 *MarketHolidaysAndTimingsApi* | [**get_holiday**](MarketHolidaysAndTimingsApi.md#get_holiday) | **GET** /v2/market/holidays/{date} | Get Holiday on particular date
 *MarketHolidaysAndTimingsApi* | [**get_holidays**](MarketHolidaysAndTimingsApi.md#get_holidays) | **GET** /v2/market/holidays | Get Holiday list of current year
 *MarketHolidaysAndTimingsApi* | [**get_market_status**](MarketHolidaysAndTimingsApi.md#get_market_status) | **GET** /v2/market/status/{exchange} | Get Market status for particular exchange
-*MarketHolidaysAndTimingsApi* | [**get_max_pain_data**](MarketHolidaysAndTimingsApi.md#get_max_pain_data) | **GET** /v2/market/max-pain | Get Max Pain Data
-*MarketHolidaysAndTimingsApi* | [**get_oi_data**](MarketHolidaysAndTimingsApi.md#get_oi_data) | **GET** /v2/market/oi | Get OI Data
-*MarketHolidaysAndTimingsApi* | [**get_pcr_data**](MarketHolidaysAndTimingsApi.md#get_pcr_data) | **GET** /v2/market/pcr | Get PCR Data
-*MarketHolidaysAndTimingsApi* | [**get_smartlist_futures**](MarketHolidaysAndTimingsApi.md#get_smartlist_futures) | **GET** /v2/market/smartlist/futures | Get Smartlist Futures
-*MarketHolidaysAndTimingsApi* | [**get_smartlist_mtf**](MarketHolidaysAndTimingsApi.md#get_smartlist_mtf) | **GET** /v2/market/smartlist/mtf | Get Smartlist MTF
-*MarketHolidaysAndTimingsApi* | [**get_smartlist_options**](MarketHolidaysAndTimingsApi.md#get_smartlist_options) | **GET** /v2/market/smartlist/options | Get Smartlist Options
 *MarketQuoteApi* | [**get_full_market_quote**](MarketQuoteApi.md#get_full_market_quote) | **GET** /v2/market-quote/quotes | Market quotes and instruments - Full market quotes
 *MarketQuoteApi* | [**get_market_quote_ohlc**](MarketQuoteApi.md#get_market_quote_ohlc) | **GET** /v2/market-quote/ohlc | Market quotes and instruments - OHLC quotes
 *MarketQuoteApi* | [**ltp**](MarketQuoteApi.md#ltp) | **GET** /v2/market-quote/ltp | Market quotes and instruments - LTP quotes.

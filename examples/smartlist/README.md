@@ -1,7 +1,7 @@
 # Smartlist – Example code
 
 Links to all smartlist-related examples in the `code/` folder. Smartlist endpoints
-return analytics-enriched lists and are called through the `market_holidays_and_timings_api::get_smartlist_*` functions.
+return analytics-enriched lists and are called through the `market_api::get_smartlist_*` functions.
 
 ## 1. Smartlist Options
 
