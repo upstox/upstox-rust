@@ -15,7 +15,7 @@ use tokio_tungstenite::tungstenite::protocol::CloseFrame;
 use tokio_tungstenite::tungstenite::Message;
 use tokio_tungstenite::WebSocketStream;
 
-use upstox_client::feeder::proto::{feed, Feed, FeedResponse, Ltpc, Type};
+use upstox_client::feeder::proto::{feed, Feed, FeedResponse, Ltpc, MarketInfo, StatusInfo, Type};
 use upstox_client::feeder::{
     build_request, decode_feed, FeederError, MarketDataStreamerV3, Mode, PortfolioDataStreamer, RequestMethod,
 };
@@ -63,10 +63,12 @@ fn request_frame_has_python_shape() {
 }
 
 fn sample_feed() -> FeedResponse {
-    let ltpc = Ltpc { ltp: 24_500.25, ltt: 1_733_000_000_000, ltq: 75, cp: 24_400.0, iep: Some(24_450.5) };
+    let ltpc = Ltpc { ltp: 24_500.25, ltt: 1_733_000_000_000, ltq: 75, cp: 24_400.0, iep: Some(24_450.5), cts_vwap: Some(24_480.75) };
     let mut feeds = HashMap::new();
     feeds.insert("NSE_INDEX|Nifty 50".to_owned(), Feed { feed_union: Some(feed::FeedUnion::Ltpc(ltpc)), request_mode: 0 });
-    FeedResponse { r#type: Type::LiveFeed as i32, feeds, current_ts: 1_733_000_000_123, market_info: None }
+    let expiring = StatusInfo { status: "INDEX_EXPIRY_CLOSE".to_owned(), updated_time: 1_733_000_000_000 };
+    let market_info = MarketInfo { expiring_index_status: HashMap::from([("NSE_FO".to_owned(), expiring)]), ..Default::default() };
+    FeedResponse { r#type: Type::LiveFeed as i32, feeds, current_ts: 1_733_000_000_123, market_info: Some(market_info) }
 }
 
 #[test]
@@ -79,9 +81,12 @@ fn decodes_feed_response() {
         Some(feed::FeedUnion::Ltpc(ltpc)) => {
             assert_eq!(ltpc.ltp, 24_500.25);
             assert_eq!(ltpc.iep, Some(24_450.5));
+            assert_eq!(ltpc.cts_vwap, Some(24_480.75));
         }
         other => panic!("unexpected feed {other:?}"),
     }
+    let market_info = decoded.market_info.as_ref().unwrap();
+    assert_eq!(market_info.expiring_index_status["NSE_FO"].status, "INDEX_EXPIRY_CLOSE");
     assert!(matches!(decode_feed(&[0xff, 0xff, 0xff]), Err(FeederError::Decode(_))));
 }
 

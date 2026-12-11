@@ -11,6 +11,9 @@ pub struct Ltpc {
     pub cp: f64,
     #[prost(message, optional, tag = "5")]
     pub iep: ::core::option::Option<f64>,
+    /// CTS VWAP for expiry settlement (EQ/INDEX only); unset until published
+    #[prost(message, optional, tag = "6")]
+    pub cts_vwap: ::core::option::Option<f64>,
 }
 #[derive(Clone, PartialEq, ::prost::Message)]
 pub struct MarketLevel {
@@ -181,6 +184,12 @@ pub struct MarketInfo {
     >,
     #[prost(map = "string, message", tag = "3")]
     pub pre_open_session_status: ::std::collections::HashMap<
+        ::prost::alloc::string::String,
+        StatusInfo,
+    >,
+    /// NSE_FO/BSE_FO on index-expiry days, 15:30-15:45 only
+    #[prost(map = "string, message", tag = "4")]
+    pub expiring_index_status: ::std::collections::HashMap<
         ::prost::alloc::string::String,
         StatusInfo,
     >,
