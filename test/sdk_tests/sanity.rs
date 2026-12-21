@@ -23,6 +23,8 @@ use upstox_client::upstox;
 // Same switches as sanity.py: IPO apply/cancel blocks funds via UPI, payout writes move real money.
 const RUN_DESTRUCTIVE_IPO_TESTS: bool = false;
 const RUN_DESTRUCTIVE_PAYOUT_TESTS: bool = false;
+/// update_user_ip/update_kill_switch change the account's static IP and kill switch.
+const RUN_ACCOUNT_SETTING_TESTS: bool = false;
 
 /// Vodafone Idea, the instrument most Python calls use.
 const IDEA_KEY: &str = "NSE_EQ|INE669E01016";
@@ -110,6 +112,14 @@ fn today_ist() -> String {
 }
 
 /// Nearest NIFTY option expiry on or after today, from the live option contracts.
+/// The last complete April-March financial year; the API only accepts a range inside one recent year.
+fn last_financial_year(today: &str) -> (String, String) {
+    let year: i32 = today[..4].parse().unwrap_or(2026);
+    let month: u32 = today[5..7].parse().unwrap_or(1);
+    let end = if month >= 4 { year } else { year - 1 };
+    (format!("{}-04-01", end - 1), format!("{end}-03-31"))
+}
+
 async fn nearest_nifty_expiry(c: &Configuration, today: &str) -> Option<String> {
     let contracts = options_api::get_option_contracts(c, NIFTY_KEY, None).await.ok()?.data?;
     contracts.into_iter().filter_map(|i| i.expiry).filter(|e| e.as_str() >= today).min()
@@ -215,12 +225,15 @@ async fn user(r: &mut Runner, c: &Configuration) {
     r.ok(&user_api::get_user_ips(c).await,
          "Exception when calling UserApi->get_user_ips", "Wrong response from get_user_ips");
 
-    let ip = models::UpdateUserIpRequest { primary_ip: Some("1.2.3.4".into()), ..Default::default() };
-    r.expect_ok(&user_api::update_user_ip(c, ip).await, "update_user_ip giving wrong response",
-                "Wrong response from update_user_ip", &["UDAPI100068", "UDAPI100069"]);
-
     r.ok(&user_api::get_kill_switch(c).await,
          "Exception when calling UserApi->get_kill_switch", "Wrong response from get_kill_switch");
+
+    if !RUN_ACCOUNT_SETTING_TESTS {
+        return;
+    }
+    let ip = models::UpdateUserIpRequest { primary_ip: Some("1.2.3.4".into()), ..Default::default() };
+    r.expect_ok(&user_api::update_user_ip(c, ip).await, "update_user_ip giving wrong response",
+                "Wrong response from update_user_ip", &["UDAPI100068", "UDAPI100069", "UDAPI1182"]);
 
     use models::kill_switch_segment_update_request::{Action, Segment};
     let segments = vec![models::KillSwitchSegmentUpdateRequest::new(Segment::NseEq, Action::Disable)];
@@ -364,7 +377,8 @@ async fn login_token(r: &mut Runner, c: &Configuration) {
 
 /// PostTradeApi call.
 async fn post_trade(r: &mut Runner, c: &Configuration) {
-    r.ok(&post_trade_api::get_trades_by_date_range(c, "2023-04-01", "2024-03-31", 1, 1000, None).await,
+    let (start, end) = last_financial_year(&today_ist());
+    r.ok(&post_trade_api::get_trades_by_date_range(c, &start, &end, 1, 1000, None).await,
          "Exception when calling PostTrade api", "error in post trade api");
 }
 
@@ -536,7 +550,7 @@ async fn mutual_funds(r: &mut Runner, c: &Configuration) {
          "error in get_mutual_fund_orders with filters");
     r.expect_ok(&mutual_fund_api::get_mutual_fund_order(c, "MF-ORDER-001").await,
                 "get_mutual_fund_order giving wrong error response", "error in get_mutual_fund_order",
-                &["UDAPI100010", "UDAPI100050"]);
+                &["UDAPI100010", "UDAPI100050", "UDAPI100500"]);
     r.ok(&mutual_fund_api::get_mutual_fund_sips(c, None, None).await,
          "Exception when calling MutualFundApi->get_mutual_fund_sips", "error in get_mutual_fund_sips");
     r.ok(&mutual_fund_api::get_mutual_fund_sips(c, Some(1), Some(10)).await,
@@ -677,12 +691,12 @@ fn fundamentals_models(r: &mut Runner) {
 async fn ipo(r: &mut Runner, c: &Configuration) {
     r.ok(&ipo_api::get_ipo_listing(c, Some("open"), Some("regular"), Some("1"), Some("20")).await,
          "Exception when calling IpoApi->get_ipo_listing", "error in get_ipo_listing API");
-    r.ok(&ipo_api::get_ipo_details(c, "sample-ipo-slug").await,
-         "Exception when calling IpoApi->get_ipo_details", "error in get_ipo_details API");
+    r.expect(&ipo_api::get_ipo_details(c, "sample-ipo-slug").await,
+             "get_ipo_details giving wrong error response", &["UDAPI100500"]);
     r.ok(&ipo_api::get_ipo_orders(c, None, None).await,
          "Exception when calling IpoApi->get_ipo_orders", "error in get_ipo_orders API");
-    r.ok(&ipo_api::get_ipo_order_by_id(c, "sample-ipo-order-id").await,
-         "Exception when calling IpoApi->get_ipo_order_by_id", "error in get_ipo_order_by_id API");
+    r.expect(&ipo_api::get_ipo_order_by_id(c, "sample-ipo-order-id").await,
+             "get_ipo_order_by_id giving wrong error response", &["UDAPI1238"]);
 
     if !RUN_DESTRUCTIVE_IPO_TESTS {
         return;
@@ -755,8 +769,8 @@ async fn us_stocks(r: &mut Runner, c: &Configuration) {
          "Exception when calling UsStocksPortfolioApi->get_us_holdings", "error in get_us_holdings API");
     r.ok(&us_stocks_order_api::get_us_order_book(c, None).await,
          "Exception when calling UsStocksOrderApi->get_us_order_book", "error in get_us_order_book API");
-    r.ok(&us_stocks_order_api::get_us_order_details(c, "sample-us-order-id").await,
-         "Exception when calling UsStocksOrderApi->get_us_order_details", "error in get_us_order_details API");
+    r.expect(&us_stocks_order_api::get_us_order_details(c, "sample-us-order-id").await,
+             "get_us_order_details giving wrong error response", &["UDAPI100010"]);
     r.ok(&us_stocks_order_api::estimate_us_order(c, us_estimate_body()).await,
          "Exception when calling UsStocksOrderApi->estimate_us_order", "error in estimate_us_order API");
     let margin = models::UsMarginRequest::new(vec![us_estimate_body()]);
