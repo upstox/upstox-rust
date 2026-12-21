@@ -32,7 +32,7 @@ or add them to `Cargo.toml`:
 
 ```toml
 [dependencies]
-upstox-rust = "1.1"
+upstox-rust = "1.2"
 tokio = { version = "1", features = ["full"] }
 ```
 
